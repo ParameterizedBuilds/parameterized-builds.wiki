@@ -1,0 +1,35 @@
+When making changes to this project, it is likely
+
+## Environment Setup
+### Bitbucket Setup
+- Install the [Atlassian Plugin SDK](https://developer.atlassian.com/server/framework/atlassian-sdk/set-up-the-atlassian-plugin-sdk-and-build-a-project/).
+- While in the root directory of this repo, run `atlas-run`.
+- Wait until you see `bitbucket started successfully in XXXs at <url>`.
+- Go to the given url (usually localhost:7990/bitbucket) and login with _admin_ as username and password.
+
+`atlas-run` will package the plugin and auto-install it on the Bitbucket instance. If you make any more changes after starting a Bitbucket instance, simply run `mvn package` and from `Global Settings > Manage Addons` you can upload the new _parameterized-builds-X.X.X.jar_ found in the target directory. Do not run `mvn clean` if possible because this can corrupt the bitbucket instance.
+
+### Jenkins Setup
+I typically use docker to manage my Jenkins instance. However, this is really dependent on personal preference. If you have a stable Jenkins instance available, you can always use that. Just be careful what you trigger. If you want to use docker, follow these steps:
+- Install [docker](https://docs.docker.com/install/) if needed. On windows, install [docker toolbox](https://docs.docker.com/toolbox/toolbox_install_windows/) instead.
+- Pull the [official Jenkins docker image](https://hub.docker.com/r/jenkins/jenkins/).
+- [Run a container](https://github.com/jenkinsci/docker/blob/master/README.md). Make sure to follow the logs to get the auth token for first time setup.
+
+From a local Bitbucket instance, you can connect to a dockerized Jenkins instance using localhost:<jenkins-port>. However, from the dockerized Jenkins instance, Jenkins will not recognize Bitbucket running on localhost. This is relevant when testing multibranch pipelines as they need to scan the bitbucket repository that is being triggered. Instead, you will need to run `docker inspect <container-name>` to find the gateway of the container and use that as the host for the repo's git path. For instance if the gateway of your container is 172.17.0.1 and the git url you'd use to clone your repo is on http://admin@localhost:7990/bitbucket/scm/project_1/rep_1.git then the url you'd actually use in would be http://admin@172.17.0.1:7990/bitbucket/scm/project_1/rep_1.git. 
+
+## Additional Resources
+
+### API References
+Bitbucket Java API: https://docs.atlassian.com/bitbucket-server/javadoc/5.7.0/api/reference/packages.html
+
+Bitbucket Java SPI: https://docs.atlassian.com/bitbucket-server/javadoc/5.7.0/spi/reference/packages.html
+
+Bitbucket Javascript API: https://docs.atlassian.com/bitbucket-server/docs/5.9.0/reference/javascript/
+
+Bitbucket HTML Items: https://docs.atlassian.com/aui/5.2/docs/applicationHeader.html
+
+Soy Templates: https://developers.google.com/closure/templates/docs/commands
+
+### Helpful guides
+Guide to adding Bitbucket tabs and buttons: https://developer.atlassian.com/server/bitbucket/tutorials-and-examples/pull-request-overview/
+
