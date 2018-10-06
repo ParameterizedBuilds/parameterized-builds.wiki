@@ -1,5 +1,3 @@
-When making changes to this project, it is likely
-
 ## Environment Setup
 ### Bitbucket Setup
 - Install the [Atlassian Plugin SDK](https://developer.atlassian.com/server/framework/atlassian-sdk/set-up-the-atlassian-plugin-sdk-and-build-a-project/).
