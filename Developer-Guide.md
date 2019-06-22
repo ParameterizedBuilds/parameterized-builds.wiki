@@ -1,11 +1,12 @@
 ## Environment Setup
 ### Bitbucket Setup
-- Install the [Atlassian Plugin SDK](https://developer.atlassian.com/server/framework/atlassian-sdk/set-up-the-atlassian-plugin-sdk-and-build-a-project/).
-- While in the root directory of this repo, run `atlas-run`.
+- Install the [Atlassian Plugin SDK](https://developer.atlassian.com/server/framework/atlassian-sdk/set-up-the-atlassian-plugin-sdk-and-build-a-project/). If you have the sdk already installed, run `atlas-version` and make sure the AMPS version is `>= 8.0.0`.
+- Install [npm](https://www.npmjs.com/get-npm)
+- While in the root directory of this repo, run `atlas-run -Dmaven.javadoc.skip=true`.
 - Wait until you see `bitbucket started successfully in XXXs at <url>`.
 - Go to the given url (usually localhost:7990/bitbucket) and login with _admin_ as username and password.
 
-`atlas-run` will package the plugin and auto-install it on the Bitbucket instance. If you make any more changes after starting a Bitbucket instance, simply run `atlas-mvn package` and from `Global Settings > Manage Addons` you can upload the new _parameterized-builds-X.X.X.jar_ found in the target directory. Do not run `atlas-mvn clean` if possible because this can corrupt the Bitbucket instance.
+`atlas-run` will package the plugin and auto-install it on the Bitbucket instance. If you make any more changes after starting a Bitbucket instance, simply run `atlas-mvn package -Dmaven.javadoc.skip=true` and from `Global Settings > Manage Addons` you can upload the new _parameterized-builds-X.X.X.jar_ found in the target directory. The `-Dmaven.javadoc.skip=true` is currently needed due to an AMPS issue. Do not run `atlas-mvn clean` because this can corrupt the Bitbucket instance.
 
 ### Jenkins Setup
 I typically use docker to manage my Jenkins instance. However, this is really dependent on personal preference. If you have a stable Jenkins instance available, you can always use that. Just be careful what you trigger. If you want to use docker, follow these steps:
@@ -18,15 +19,15 @@ From a local Bitbucket instance, you can connect to a dockerized Jenkins instanc
 ## Additional Resources
 
 ### API References
-Bitbucket Java API: https://docs.atlassian.com/bitbucket-server/javadoc/5.7.0/api/reference/packages.html
+Bitbucket Java API: https://docs.atlassian.com/bitbucket-server/javadoc/6.3.0/api/reference/packages.html
 
-Bitbucket Java SPI: https://docs.atlassian.com/bitbucket-server/javadoc/5.7.0/spi/reference/packages.html
+Bitbucket Java SPI: https://docs.atlassian.com/bitbucket-server/javadoc/6.3.0/spi/reference/packages.html
 
-Bitbucket Javascript API: https://docs.atlassian.com/bitbucket-server/docs/5.9.0/reference/javascript/
+Bitbucket Javascript API: https://docs.atlassian.com/bitbucket-server/docs/6.3.0/reference/javascript/
 
-Bitbucket HTML Items: https://docs.atlassian.com/aui/5.2/docs/applicationHeader.html
+Bitbucket HTML Items: https://docs.atlassian.com/aui/8.3.3/docs/
 
-Soy Templates: https://developers.google.com/closure/templates/docs/commands
+Soy Templates: https://github.com/liferay/soy-cheat-sheet
 
 ### Helpful guides
 Guide to adding Bitbucket tabs and buttons: https://developer.atlassian.com/server/bitbucket/tutorials-and-examples/pull-request-overview/
