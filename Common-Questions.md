@@ -8,6 +8,10 @@ A: PUSH events trigger whenever a branch is updated. This could be from pushing 
 
 Typically, you should only use one of PUSH or PRMERGED event triggers. If pull request information is required for your job (such as $PRID or $PRAUTHOR), use the PRMERGED event. Otherwise, use the PUSH event with a ref filter.
 
+#### Q: How do I trigger a Jenkins job that is in a folder?
+
+A: Let's say your folder is named "MyFolder" and your job is named "MyJob". When setting up the repository hook, use "MyFolder/job/MyJob" as the job name. If you have any nested folders, make sure to include "/job/" in between each folder and the final folder and job.
+
 #### Q: My Jenkins server uses self-signed certificates for https. When setting up the Jenkins settings, http connections work but not https. Is there any way to get https working?
 
 A: If you are using self-signed SSL certs, you will need to manually add the cert to Bitbucket's cacerts. The following steps provided in issue [#125](https://github.com/KyleLNicholls/parameterized-builds/issues/125) should help you mange this:
