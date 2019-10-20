@@ -1,5 +1,6 @@
 ### For Users
 - [Initial Setup](/KyleLNicholls/parameterized-builds/wiki/Initial-Setup)
+- [Common Questions](/KyleLNicholls/parameterized-builds/wiki/Common-Questions)
 
 
 ### For Contributors
